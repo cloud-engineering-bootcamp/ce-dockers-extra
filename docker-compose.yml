@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:5000"
+    environment:
+      - GREETING_NAME=Bootcamp
+    volumes:
+      - .:/app          # live-reload: local edits show up in the container
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis-data:/data   # named volume: survives "docker compose down"
+
+volumes:
+  redis-data:
